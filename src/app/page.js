@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase'
+import Link from 'next/link'
 
 export default async function Home() {
   // Fetch featured products from database
@@ -20,10 +21,10 @@ export default async function Home() {
           <span className="text-white text-lg font-normal ml-2">.Computers.</span>
         </div>
         <div className="flex gap-6 text-sm font-medium">
-          <a href="#" className="hover:text-cyan-400 transition">Home</a>
-          <a href="#" className="hover:text-cyan-400 transition">Products</a>
-          <a href="#" className="hover:text-cyan-400 transition">About</a>
-          <a href="#" className="hover:text-cyan-400 transition">Contact</a>
+          <Link href="/" className="hover:text-cyan-400 transition">Home</Link>
+          <Link href="/products" className="text-cyan-400 transition">Products</Link>
+          <Link href="/about" className="hover:text-cyan-400 transition">About</Link>
+          <Link href="/contact" className="hover:text-cyan-400 transition">Contact</Link>
         </div>
       </nav>
 
@@ -39,9 +40,9 @@ export default async function Home() {
           <p className="text-gray-400 mb-10 max-w-xl mx-auto">
             Laptops, desktops, phones, and accessories — quality products at the best prices, delivered to your door.
           </p>
-          <a href="#products" className="bg-red-500 text-white font-bold px-10 py-4 rounded-full hover:bg-red-400 transition text-lg">
+          <Link href="#products" className="bg-red-500 text-white font-bold px-10 py-4 rounded-full hover:bg-red-400 transition text-lg">
             Shop Now
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -138,9 +139,9 @@ export default async function Home() {
       <section className="bg-red-500 text-white px-6 py-12 text-center">
         <h2 className="text-2xl font-bold mb-3">Ready to upgrade your tech?</h2>
         <p className="text-red-100 mb-6">Visit us in Nairobi or order online — we deliver nationwide.</p>
-        <a href="#" className="bg-white text-red-500 font-bold px-8 py-3 rounded-full hover:bg-gray-100 transition">
+        <Link href="/products" className="bg-white text-red-500 font-bold px-8 py-3 rounded-full hover:bg-gray-100 transition">
           View All Products
-        </a>
+        </Link>
       </section>
 
       {/* Footer */}
