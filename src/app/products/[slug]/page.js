@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
+import AddToCartButton from './AddToCartButton'
 
 export default async function ProductPage({ params }) {
   const { slug } = await params
@@ -119,14 +120,7 @@ export default async function ProductPage({ params }) {
 
             {/* Action Buttons */}
             {product.stock > 0 ? (
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button className="flex-1 bg-red-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-red-400 transition text-sm">
-                  Add to Cart
-                </button>
-                <button className="flex-1 bg-gray-900 text-white font-bold py-3 px-6 rounded-xl hover:bg-gray-700 transition text-sm">
-                  Buy Now
-                </button>
-              </div>
+              <AddToCartButton product ={product} />
             ) : (
               <button disabled className="w-full bg-gray-200 text-gray-400 font-bold py-3 px-6 rounded-xl text-sm cursor-not-allowed">
                 Out of Stock
