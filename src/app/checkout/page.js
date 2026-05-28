@@ -1,5 +1,6 @@
 'use client'
 
+import { supabase } from '@/lib/supabase'
 import { useCart } from '@/context/CartContext'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
@@ -19,17 +20,61 @@ export default function CheckoutPage() {
   }
 
   async function handleSubmit() {
-    if (!form.fullName || !form.phone || !form.county || !form.town) {
-      alert('Please fill in all required fields')
-      return
-    }
-    setLoading(true)
-    // Simulate order processing (we'll connect real M-Pesa later)
-    await new Promise(r => setTimeout(r, 2000))
+  if (!form.fullName || !form.phone || !form.county || !form.town) {
+    alert('Please fill in all required fields')
+    return
+  }
+  setLoading(true)
+
+  try {
+    // 1. Save the order
+    const { data: order, error: orderError } = await supabase
+  .from('orders')
+  .insert({
+    full_name: form.fullName,
+    email: form.email,
+    phone: form.phone,
+    county: form.county,
+    town: form.town,
+    address: form.address,
+    payment_method: paymentMethod,
+    total: totalPrice,
+    status: 'pending'
+  })
+  .select()
+  .single()
+
+if (orderError) {
+  console.error('Order error details:', JSON.stringify(orderError))
+  throw orderError
+}
+
+    // 2. Save all order items
+    const orderItems = cart.map(item => ({
+      order_id: order.id,
+      product_id: item.id,
+      product_name: item.name,
+      quantity: item.quantity,
+      unit_price: item.price
+    }))
+
+    const { error: itemsError } = await supabase
+      .from('order_items')
+      .insert(orderItems)
+
+    if (itemsError) throw itemsError
+
+    // 3. Success
     setLoading(false)
     setSubmitted(true)
     clearCart()
+
+  } catch (error) {
+    console.error('Order failed:', error)
+    alert('Something went wrong placing your order. Please try again.')
+    setLoading(false)
   }
+}
 
   if (cart.length === 0 && !submitted) {
     return (
