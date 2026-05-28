@@ -2,13 +2,15 @@
 
 import { useCart } from '@/context/CartContext'
 import Link from 'next/link'
+import Navbar from '@/components/Navbar'
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, totalItems, totalPrice } = useCart()
 
   return (
     <main className="min-h-screen bg-gray-50">
-      <nav className="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
+      <Navbar />
+      <div className="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold tracking-tight">
           <span className="text-red-500">Quesh</span>
           <span className="text-cyan-400">tech</span>
@@ -18,7 +20,7 @@ export default function CartPage() {
           <Link href="/" className="hover:text-cyan-400 transition">Home</Link>
           <Link href="/products" className="hover:text-cyan-400 transition">Products</Link>
         </div>
-      </nav>
+      </div>
 
       <div className="max-w-4xl mx-auto px-6 py-10">
         <h1 className="text-2xl font-bold text-gray-900 mb-8">

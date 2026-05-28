@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import Link from 'next/link'
 import AddToCartButton from './AddToCartButton'
+import Navbar from '@/components/Navbar'
 
 export default async function ProductPage({ params }) {
   const { slug } = await params
@@ -37,12 +38,10 @@ export default async function ProductPage({ params }) {
     <main className="min-h-screen bg-gray-50">
 
       {/* Navigation */}
-      <nav className="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
-          <span className="text-red-500">Quesh</span>
-          <span className="text-cyan-400">tech</span>
-          <span className="text-white text-lg font-normal ml-2">.Computers.</span>
-        </Link>
+      <Navbar />
+
+      <nav className="max-w-5xl mx-auto px-6 py-10">
+
         <div className="flex gap-6 text-sm font-medium">
           <Link href="/" className="hover:text-cyan-400 transition">Home</Link>
           <Link href="/products" className="text-cyan-400">Products</Link>
